@@ -37,7 +37,7 @@ AW.pages.list = {
 
     // 컬럼 정의
     const COLS = [
-      { id: 'col.fav', label: '★', cell: (a) => `<button class="star ${AW.state.isFav(a.p.id) ? 'on' : ''}" data-fav="${a.p.id}" aria-label="관심물건">★</button>` },
+      { id: 'col.fav', label: AW.icon('star'), cell: (a) => `<button class="star ${AW.state.isFav(a.p.id) ? 'on' : ''}" data-fav="${a.p.id}" aria-label="관심물건">${AW.icon('star')}</button>` },
       { id: 'col.verdict', label: '판정', sort: (a) => AW.screen.VERDICT[a.verdict].rank, cell: (a) => u.verdictBadge(a.verdict) },
       { id: 'col.case', label: '사건번호', sort: (a) => a.p.id, cell: (a) => `<span class="num">${a.p.caseNo}</span><div class="small muted">${a.p.status}</div>` },
       { id: 'col.addr', label: '단지·주소', cls: 'addr', cell: (a) => `<b>${u.esc(a.p.complex)}</b> <span class="tag">${a.p.kind}</span><div class="sub">${u.esc(a.p.address)}</div>` },
@@ -92,7 +92,7 @@ AW.pages.list = {
       <div class="table-wrap"><table class="data">
         <thead><tr>${COLS.map((c) => {
           const active = sortCol && c.id === sortCol.id;
-          return `<th class="${c.r ? 'r' : ''} ${c.sort ? 'sortable' : ''}" ${c.sort ? `data-sort="${c.id.slice(4)}"` : ''} ${active ? `aria-sort="${S.dir > 0 ? 'ascending' : 'descending'}"` : ''}>${c.label}${active ? `<span class="arrow">${S.dir > 0 ? '▲' : '▼'}</span>` : ''}</th>`;
+          return `<th class="${c.r ? 'r' : ''} ${c.sort ? 'sortable' : ''}" ${c.sort ? `data-sort="${c.id.slice(4)}"` : ''} ${active ? `aria-sort="${S.dir > 0 ? 'ascending' : 'descending'}"` : ''}>${c.label}${active ? `<span class="arrow">${AW.icon(S.dir > 0 ? 'chevron-up' : 'chevron-down')}</span>` : ''}</th>`;
         }).join('')}</tr></thead>
         <tbody>${filtered.length ? filtered.map((a) => `<tr class="clickable ${a.verdict === 'exclude' ? 'excluded' : ''}" data-id="${a.p.id}">${COLS.map((c) => `<td class="${c.r ? 'r' : ''} ${c.cls || ''}">${c.cell(a)}</td>`).join('')}</tr>`).join('')
           : `<tr><td colspan="${COLS.length}" class="empty">조건에 맞는 물건이 없습니다</td></tr>`}</tbody>

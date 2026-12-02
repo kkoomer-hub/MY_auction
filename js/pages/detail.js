@@ -23,7 +23,7 @@ AW.pages.detail = {
           <div class="muted">${u.esc(p.address)} · 전용 ${p.areaM2}㎡ (${u.pyeong(p.areaM2)}평)</div>
         </div>
         <div class="row">
-          <button class="star ${AW.state.isFav(p.id) ? 'on' : ''}" id="d-fav" style="font-size:22px" aria-label="관심물건">★</button>
+          <button class="star ${AW.state.isFav(p.id) ? 'on' : ''}" id="d-fav" style="font-size:22px" aria-label="관심물건">${AW.icon('star')}</button>
           <a class="btn btn-outline btn-sm" href="#/list">목록</a>
         </div>
       </div>

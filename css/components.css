@@ -57,7 +57,7 @@ table.data { width: 100%; border-collapse: collapse; font-variant-numeric: tabul
 .data th { background: var(--surface-2); color: var(--muted); font-weight: 500; font-size: var(--fs-small); position: sticky; top: 0; }
 .data th.sortable { cursor: pointer; user-select: none; }
 .data th.sortable:hover { color: var(--text); }
-.data th .arrow { font-size: 10px; margin-left: 3px; }
+.data th .arrow { font-size: 12px; margin-left: 3px; display: inline-flex; vertical-align: -1px; }
 .data td.r, .data th.r { text-align: right; }
 .data tbody tr:hover { background: var(--row-hover); }
 .data tbody tr.clickable { cursor: pointer; }
@@ -142,5 +142,7 @@ textarea { resize: vertical; min-height: 96px; }
 .ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .star { background: none; border: none; cursor: pointer; font-size: 16px; color: var(--border); padding: 0 2px; line-height: 1; }
 .star.on { color: #f2b100; }
+.star .icon { display: block; }
+.star.on .icon { fill: currentColor; }
 .toggle-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 6px 16px; }
 .hr { border: none; border-top: 1px solid var(--border); margin: 14px 0; }
